@@ -67,6 +67,8 @@ projeto/                ← esta Central do Projeto (plano + checkpoints)
 
 > **Deltas 2026-06-25:** `companies.aliases text[]` (De-Para de empresas; rodar `sql/18_company_aliases.sql`) · `status_options.categoria` **planejado** (`sql/19`, ver [[I-0015 ...]]) · `store.loadStatusChanges(sheetIds, opts)` — lê `cell_history` do projeto para o medidor de Usuários restrito ao cruzamento `parseAbas`. O dashboard cruza Empresa×Status pelo `parser.js` (`parseAbas`/`computeEmpresaAreaData`), com cache `getEmpData`.
 
+> **Delta 2026-10-14:** schema **`backup`** no banco (fora da API, `revoke` p/ `anon`/`authenticated`) para cópias antes de operação destrutiva — convenção `backup.<tabela>_<AAAAMMDD>` ([[D-0014 Copia de seguranca antes de operacao destrutiva em producao]]). **Acesso direto ao banco:** `.env` local (`DATABASE_URL`) + `psycopg2`; o MCP do Supabase da máquina do Eduardo aponta para outro projeto.
+
 ### Realtime (canais)
 `db:sheet:{id}` (postgres_changes em cells/sheets/comments) · `presence:sheet:{id}` (quem edita qual célula) · `presence:app` (online global) · `db:online_status` (heartbeat)
 

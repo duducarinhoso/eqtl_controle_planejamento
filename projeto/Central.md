@@ -1,5 +1,5 @@
 ---
-data_atualizacao: 2026-09-21
+data_atualizacao: 2026-10-14
 tipo: hub-projeto
 ---
 
@@ -13,6 +13,7 @@ tipo: hub-projeto
 
 ## 🟢 Onde estamos agora
 
+- **🧹 DADOS — limpeza de duplicados no 3ITR26 (2026-10-14, sem código):** o projeto novo **3ITR26** recebeu por engano a lista inteira do **Planejamento | Antecipação 30.06** (5.814 itens, carga de 14/10 11:09). Levantamento confirmou 100% de casamento pela chave; os **5.814 foram removidos** e o 3ITR26 ficou com seus **78 itens** (Antecipação intacto, 5.814). Antes, **cópia integral** de `planning_items` em `_backup_local/2026-10-14_3ITR26_dedup/` e em `backup.planning_items_20261014` (schema novo `backup`, fora da API). Detalhe: [[E-2026-10-14 Limpeza de duplicados do Antecipacao no 3ITR26]] · protocolo [[D-0014 Copia de seguranca antes de operacao destrutiva em producao]]. Causa → [[I-0019 Protecao contra importar planilha no projeto errado]]. ⚠️ O MCP do Supabase desta máquina aponta para **outro projeto (vazio)** — banco do app só via `.env` + `psycopg2`.
 - **🟢 EM PRODUÇÃO — título do login (2026-09-21):** a tela de login agora mostra **"Controle de Auditoria Externa"** (antes "Portal da Contabilidade") em `js/auth.js` e no protótipo `login-preview.html` (`f302dcb`, `b5aaecd`). Detalhe: [[E-2026-09-21 Titulo do login Controle de Auditoria Externa]]. ⚠️ Os commits entre o checkpoint de 07-16 e esta sessão (`0e2d45f` coluna Observações na tabela, `8b09d2f` paginação de `planning_items`, `ee4ca3c` "#" do item_num no import) **não foram registrados** na Central.
 - **🟢 EM PRODUÇÃO — 2º modelo de projeto "tabela" (datagrid vanilla) + Dashboard + densidade + slug (2026-07-16):** nasceu a **tabela estruturada** ao lado da grade (`projects.kind`): carrega a "Lista de pedidos" → `planning_items` (chave `#+Referência+Grupo+Empresa`), colunas fixas + **status calculado pela app** (`calc.js`), num **datagrid vanilla de paridade total** (`datagrid.js`+`listview.js`, port do React do Cronograma, CSS escopado `.dg` mapeado ao teal). Import por **SheetJS** com detecção da aba (ExcelJS trava com slicers — [[D-0010 SheetJS no lugar de ExcelJS (slicers)]]). **Densidade global** (zoom da UI, default 80%, controle "Aa"; login em 100% — [[D-0011 Densidade global (zoom da UI) exceto login]]). **Rota por slug** do nome ([[D-0012 Rota do projeto por slug do nome]]). **Aba Dashboard** (KPIs+semáforo, cruzamentos Empresa×Status, filtros interativos, média de atraso, apresentação: copiar imagem/PNG/PDF). Publicado no `main`/Pages (`88ad503`→`4140ef4`, cache `v=40`). Detalhe: [[E-2026-07-16 Modelo tabela (datagrid vanilla), dashboard, densidade e slug]] · decisão [[D-0009 Segundo modelo de projeto (tabela) com datagrid vanilla]]. **Pendências:** [[I-0016 Acoes em lote na Base Gerencial]], [[I-0017 Edicao de data em 1 clique]], [[I-0018 Reimport com modal de divergencias]]. **Projeto demo** no banco: "2TRI2026 — Tabela (demo)".
 - **🟢 EM PRODUÇÃO — tela do projeto no shell DS v2 + overhaul do dashboard + De-Para + fixes dark (2026-06-25):** abrir um projeto agora **vive no shell DS v2** (rail de contexto + dashboard + Solicitações + grade), com **Dashboard como 1ª tela** ([[I-0010 Tela do projeto integrada no shell do modelo]] ✅). Dashboard reorganizado: tabs **Empresas · Abas · Usuários**; tab Empresas com matriz Empresa×Processo (coluna Total congelada, cabeçalho 2 linhas, linha de total) + **filtro por empresa**; **modal de drill por usuário**; **números por itens distintos** ([[D-0006 Numeros do dashboard contam itens distintos]]); paleta de status **sóbria**. **De-Para de empresas** (grafias→canônico, [[D-0007 De-Para de empresas (grafias-aliases)]]). **Fixes de modo escuro** (grade = espelho do Excel **sempre clara**; drawers/modais/menus theme-aware via remap de tokens — [[D-0008 Grade isolada do tema e drawers theme-aware (dark)]]). **Export Excel** passou a refletir a cor do status. Publicado no `main`/GitHub Pages (commits `90c884d`/`740a87f`/`dae40b4`). Detalhe: [[E-2026-06-25 Tela do projeto no shell DS v2, overhaul do dashboard, De-Para e fixes dark+export]]. ⚠️ **Pendente de publicar** (verificado, não commitado): presença dark · config/drawers dark · grid de swatches · export-color. ⚠️ **SQL a rodar no Supabase:** `sql/18_company_aliases.sql` (De-Para).
@@ -40,6 +41,8 @@ tipo: hub-projeto
 ## 🎯 Próximos passos imediatos
 
 > [!important] ▶️ COMEÇAR AQUI
+> **2026-10-14 — pendente de dados:** validar o 3ITR26 (78 itens) com a área e então descartar o backup ([[I-0020 Descartar backup de planning_items apos validar o 3ITR26]]). A trava contra carga no projeto errado ([[I-0019 Protecao contra importar planilha no projeto errado]]) entra junto com o I-0018.
+>
 > **2026-07-16 — próximo: fechar a frente do modelo tabela.** Faltam 3 pendências, na ordem: (1) **[[I-0017 Edicao de data em 1 clique]]** — clicar 1× na célula de data já abre o seletor + × para limpar (pequeno, o Eduardo reclamou que não é intuitivo); (2) **[[I-0016 Acoes em lote na Base Gerencial]]** — ligar `selectable` + editar/excluir/exportar em lote; (3) **[[I-0018 Reimport com modal de divergencias]]** — tabs Novas/Alterados/Sem mudança/Fora da planilha, preservando edições da app. Planos: `planos/2026-07-16-dashboard-e-acoes-lote.md` (F/G) e `planos/2026-07-16-projeto-tabela-datagrid.md` (Fase 5). Dívidas antigas seguem: I-0015 (cores/Status Geral), T6 (aposentar shell legado `.lg-*`). **Nota infra:** `.env` local (gitignored) tem a `DATABASE_URL` do Postgres para aplicar SQL por `psycopg2` quando o MCP do Supabase cair.
 
 ### Itens abertos (mapa do plano de ajustes)
@@ -48,6 +51,8 @@ tipo: hub-projeto
 | [[I-0017 Edicao de data em 1 clique]] | P2 | Projeto tabela ◀ próximo |
 | [[I-0016 Acoes em lote na Base Gerencial]] | P2 | Projeto tabela |
 | [[I-0018 Reimport com modal de divergencias]] | P2 | Projeto tabela |
+| [[I-0019 Protecao contra importar planilha no projeto errado]] | P2 | Projeto tabela / import |
+| [[I-0020 Descartar backup de planning_items apos validar o 3ITR26]] | P3 | Dados (após validação) |
 | [[I-0015 Cores de status livres (10) e Status Geral (categoria) por item]] | P1 | Dashboard (aguarda confirma) |
 | [[I-0007 Trabalho em andamento sem commit (home login EY DS v2)]] | P1 | commit/push |
 | [[I-0011 Migrar telas leves restantes ao DS v2]] | P2 | Design |
@@ -115,4 +120,4 @@ tipo: hub-projeto
 - **Decisões** → `Decisoes/` · **Entregas** → `Entregas/` · **Itens** → `Itens/` · **Planos** → `planos/`
 
 ---
-*Última atualização: 2026-09-21 — checkpoint da sessão: título do login trocado para "Controle de Auditoria Externa" (ver [[E-2026-09-21 Titulo do login Controle de Auditoria Externa]]). Próximos passos inalterados desde 2026-07-16.*
+*Última atualização: 2026-10-14 — checkpoint da sessão: limpeza dos 5.814 itens do Antecipação 30.06 carregados por engano no 3ITR26, com backup prévio (ver [[E-2026-10-14 Limpeza de duplicados do Antecipacao no 3ITR26]]). Novos itens I-0019 (trava de import) e I-0020 (descartar backup). Próximo de produto inalterado desde 2026-07-16.*
