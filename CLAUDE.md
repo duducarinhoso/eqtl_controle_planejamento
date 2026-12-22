@@ -28,12 +28,4 @@ Portal interno de controle de solicitações de auditoria/planejamento contábil
 - `dudu-check-cores` — auditoria de cor/contraste/tipografia WCAG AA em dark+light, com preview antes/depois (`/dudu-check-cores`).
 
 ## Registro do trabalho na Central de Inovação
-Ao começar um assunto pedido pela pessoa (um grupo de tarefas com um objetivo), registre-o na Central antes de mexer
-em qualquer coisa, e conclua ao fechar. Não pergunte; só não registre conversa rápida (uma dúvida, uma leitura).
-
-    python "%USERPROFILE%\_dev\A001-central-inovacao\scripts\tarefa_ia.py" iniciar "Área · assunto" --frente item:51 --descricao "o pedido"
-    python "%USERPROFILE%\_dev\A001-central-inovacao\scripts\tarefa_ia.py" concluir --resumo "o que foi feito, como ficou, pendências, branch e commits" --evidencia caminho\do\arquivo
-
-- 51 é o item deste projeto no portfólio (use --pai ID quando a pessoa indicar a tarefa-mãe).
-- A tarefa entra no player rodando junto com o que a pessoa já faz; não use --trocar sem pedido.
-- Se a Central não estiver aberta (erro de conexão), avise a pessoa e siga o trabalho; registre depois com o mesmo comando.
+Item 51 do portfólio. As regras do registro ficam num lugar só, na Central: `%USERPROFILE%\_dev\A001-central-inovacao\docs\regras-registro-ia.md` (o CLAUDE.md geral de cada pessoa já importa esse arquivo; não copie as regras para cá).
